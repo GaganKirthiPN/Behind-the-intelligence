@@ -1,0 +1,4 @@
+service_id,service_name,provider,service_description,application_sectors,infrastructure_relationship,evidence_status,source_id
+mdl_chatgpt,ChatGPT,OpenAI,Conversational assistant; multimodal product,multiple sectors,multi-provider inference infrastructure; exact facility allocation not public in cited paper,CONFIRMED,src_openai_inference_2026
+mdl_codex,Codex,OpenAI,Software engineering / coding agent,software development,multi-provider inference infrastructure; exact facility allocation not public in cited paper,CONFIRMED,src_openai_inference_2026
+mdl_copilot,Microsoft Copilot,Microsoft,AI assistant product family,productivity; enterprise workflows,Microsoft AI datacentres and cloud infrastructure; site mapping varies,CONFIRMED,src_ms_fairwater_2025

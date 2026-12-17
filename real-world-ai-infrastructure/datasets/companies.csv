@@ -1,0 +1,7 @@
+company_id,company_name,roles,headquarters_country,official_url
+openai,OpenAI,AI model/service provider; compute infrastructure programme sponsor,United States,https://openai.com/
+microsoft,Microsoft,Cloud provider; data-centre owner/operator/developer (project-dependent); AI service provider,United States,https://www.microsoft.com/
+meta,Meta Platforms,AI model/service provider; data-centre developer/operator (project-dependent),United States,https://about.fb.com/
+amazon_aws,Amazon Web Services,Cloud provider; data-centre operator; AI infrastructure supplier,United States,https://aws.amazon.com/
+google,Google,Cloud provider; data-centre owner/operator; AI model/service provider,United States,https://www.google.com/
+anthropic,Anthropic,AI model/service provider; cloud compute customer/partner,United States,https://www.anthropic.com/

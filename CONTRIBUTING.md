@@ -1,0 +1,1 @@
+Submit source URLs, publication dates, exact supporting passage/table, entity boundary, unit and evidence status. Use UNDISCLOSED for missing public data, not zero. Label independent calculations ESTIMATED and publish the formula. Do not assign company-wide metrics to a campus. Preserve historical values when plans change.

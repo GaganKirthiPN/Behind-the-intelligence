@@ -1,0 +1,11 @@
+metric_id,entity_id,metric_name,value,unit,period_start,period_end,measurement_boundary,evidence_status,source_id,limitations
+met_001,fac_ms_fairwater_wi,land_area,315,acres,2025-09-18,,campus,CONFIRMED,src_ms_fairwater_2025,Company-reported campus footprint.
+met_002,fac_ms_fairwater_wi,building_area,1200000,sqft,2025-09-18,,three buildings combined,CONFIRMED,src_ms_fairwater_2025,Combined building area under roofs.
+met_003,fac_ms_fairwater_wi,building_count,3,buildings,2025-09-18,,campus,CONFIRMED,src_ms_fairwater_2025,Construction disclosure.
+met_004,fac_openai_abilene,cooling_initial_fill,2,Olympic-sized swimming pools per building,2026-04-29,,each building; one-time initial fill,PROJECTED,src_openai_stargate_2026,"Company comparison, not a metered volume."
+met_005,fac_openai_abilene,annual_cooling_water,4,average-household-equivalent,2026-04-29,,entire cooling system at full buildout,PROJECTED,src_openai_stargate_2026,"Company comparison, not a directly reported volume."
+met_006,company:openai,stargate_programme_capacity,10,GW,2025-01-21,2029-12-31,US programme-level commitment,PROJECTED,src_openai_stargate_2026,Do not allocate to Abilene or any single site.
+met_007,company:openai,inference_median_electricity,0.33,Wh/query,2026-07-01,2026-07-31,sampled ChatGPT/Codex inference requests,ESTIMATED,src_openai_inference_2026,0.1% sample; includes allocated IT and facility overhead.
+met_008,company:openai,inference_median_onsite_water,0.002,ml/query,2026-07-01,2026-07-31,sampled ChatGPT/Codex inference requests,ESTIMATED,src_openai_inference_2026,Direct onsite water estimate.
+met_009,company:openai,inference_median_indirect_water,0.91,ml/query,2026-07-01,2026-07-31,US grid power-generation water estimate,ESTIMATED,src_openai_inference_2026,Indirect water associated with electricity generation.
+met_010,company:openai,inference_median_emissions,0.15,gCO2e/query,2026-07-01,2026-07-31,US sampled inference requests,ESTIMATED,src_openai_inference_2026,"Operational per-query estimate, not lifecycle emissions."

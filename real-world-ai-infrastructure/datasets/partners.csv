@@ -1,0 +1,4 @@
+partner_record_id,facility_id,organisation,role,evidence_status,source_id
+par_001,fac_meta_hyperion,Meta Platforms,construction_manager; property_manager; minority JV owner,CONFIRMED,src_meta_hyperion_2025
+par_002,fac_meta_hyperion,Funds managed by Blue Owl Capital,majority JV owner; financier/developer,CONFIRMED,src_meta_hyperion_2025
+par_003,fac_openai_abilene,OpenAI / Stargate partners,programme sponsor / ecosystem partners; site-specific roles require more evidence,CONFIRMED,src_openai_stargate_2026
