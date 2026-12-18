@@ -1,0 +1,10 @@
+﻿record_id,metric_name,value,unit,reference_period,measurement_boundary,evidence_status,source_id,source_publication_date,limitations
+INDIA-2025-06,national_dc_capacity,1280,MW,2025-06,national_market,ESTIMATED,SRC-IN-004,2026-01-29,Economic Survey market estimate; not AI-only; keep as dated snapshot.
+INDIA-2025-through-2026-03,national_dc_capacity,1500+,MW,2025,national_market,CONFIRMED,SRC-IN-001,2026-03-18,Government-reported snapshot; not facility capacity.
+INDIA-2026-08,national_dc_capacity,1575,MW,2026-08,national_market,CONFIRMED,SRC-IN-003,2026-08-12,Government-reported installed capacity; not AI-only.
+INDIA-2026-03,mumbai_navi_mumbai_capacity,790,MW,,city_cluster,CONFIRMED,SRC-IN-002,2026-03-18,"City cluster, not a single facility."
+INDIA-2026-03-CHENNAI,chennai_capacity,305,MW,,city_cluster,CONFIRMED,SRC-IN-002,2026-03-18,"City cluster, not a single facility."
+STT-SIRUSERI-2026-02,designed_capacity,45,MW,,campus_design,CONFIRMED,SRC-IN-005,2026-02-19,Design capacity; not necessarily fully operational.
+STT-SIRUSERI-2026-02-PHASE1,first_phase_operational_capacity,7.2,MW,,phase_operational,CONFIRMED,SRC-IN-005,2026-02-19,First phase only.
+STT-AMBATTUR-2026-02,reported_operational_capacity,40,MW,,campus_operational,CONFIRMED,SRC-IN-005,2026-02-19,As reported in operator announcement; re-check future revisions.
+STT-INDIA-PORTFOLIO-FY25,portfolio_critical_it_load,400+,MW,,company_portfolio,CONFIRMED,SRC-IN-006,2026-03,Portfolio includes facilities under construction; not one campus.

@@ -1,0 +1,19 @@
+﻿sector_id,sector_name,example_applications,notes
+SEC001,Healthcare,Medical imaging diagnostics and clinical assistance,Applications require domain validation
+SEC002,Finance,Fraud detection risk analysis and financial forecasting,Regulatory requirements vary
+SEC003,Education,AI tutors personalised learning and assessment,Human oversight remains important
+SEC004,Manufacturing,Predictive maintenance quality inspection and robotics,Industrial safety requirements apply
+SEC005,Transportation,Route optimisation autonomous systems and traffic management,Physical safety validation required
+SEC006,Energy and utilities,Grid forecasting demand response and asset monitoring,Grid reliability is critical
+SEC007,Agriculture,Crop monitoring precision farming and yield forecasting,Field conditions affect performance
+SEC008,Retail and ecommerce,Recommendation systems demand forecasting and customer support,Privacy requirements apply
+SEC009,Media and entertainment,Content production search and recommendation,Copyright and provenance matter
+SEC010,Cybersecurity,Threat detection security analytics and incident support,Human security review required
+SEC011,Science and research,Scientific simulation materials discovery and research assistance,Results require reproducibility
+SEC012,Government and public services,Public information service delivery and document processing,Public accountability required
+SEC013,Logistics and supply chain,Warehouse optimisation inventory and demand planning,Operational data quality matters
+SEC014,Telecommunications,Network optimisation fault detection and service automation,Network reliability matters
+SEC015,Construction and infrastructure,Building design project planning and asset inspection,Engineering approval remains necessary
+SEC016,Climate and environment,Weather modelling environmental monitoring and resource analysis,Measurement boundaries must be documented
+SEC017,Legal and professional services,Document analysis research and workflow assistance,Professional review required
+SEC018,Defence and aerospace,Simulation maintenance and decision-support applications,Use cases require additional governance

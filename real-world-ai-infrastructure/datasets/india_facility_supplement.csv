@@ -1,0 +1,4 @@
+﻿facility_id,facility_name,associated_entity,city_or_area,state_or_region,country,record_scope,status_as_reported,limitations
+fac_ind_national_market,India national data-centre market,MeitY / Government of India,National,India,India,national_market,market_snapshot,Context record only; not a physical facility.
+fac_stt_siruseri,STT GDC India Siruseri campus,STT GDC India,Chennai,Tamil Nadu,India,campus,operational_and_expanding,45 MW design; first 7.2 MW operational as reported Feb 2026.
+fac_stt_ambattur,STT GDC India Ambattur campus,STT GDC India,Chennai,Tamil Nadu,India,campus,operational,40 MW operational as reported Feb 2026.
