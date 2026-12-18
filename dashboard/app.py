@@ -8,16 +8,27 @@ SOURCE_DATA = ROOT / "real-world-ai-infrastructure" / "sources"
 
 st.set_page_config(page_title="Behind the Intelligence", page_icon="⚡", layout="wide")
 
+
 def read_csv(folder, filename):
     path = folder / filename
     if not path.exists():
         st.warning(f"Missing data file: {path.relative_to(ROOT)}")
         return pd.DataFrame()
     try:
-        return pd.read_csv(path, encoding="utf-8-sig").fillna("")
+        # Keep every CSV field as text. This prevents mixed float/string columns
+        # when a numeric field contains blank cells, which can break Streamlit's
+        # Arrow serializer. Empty values remain empty, never silently zero.
+        return pd.read_csv(
+            path,
+            encoding="utf-8-sig",
+            dtype=str,
+            keep_default_na=False,
+            na_filter=False,
+        )
     except Exception as exc:
         st.error(f"Unable to read {filename}: {exc}")
         return pd.DataFrame()
+
 
 companies = read_csv(DATA, "companies.csv")
 facilities = read_csv(DATA, "facilities.csv")
@@ -29,7 +40,7 @@ sources = read_csv(SOURCE_DATA, "sources.csv")
 st.title("BEHIND THE INTELLIGENCE")
 st.caption("The physical infrastructure of artificial intelligence | India-first, global public-source research tracker")
 
-india_count = int((facilities["country"] == "India").sum()) if not facilities.empty and "country" in facilities else 0
+india_count = int((facilities["country"].str.casefold() == "india").sum()) if not facilities.empty and "country" in facilities else 0
 a, b, c, d, e = st.columns(5)
 a.metric("Companies", len(companies))
 b.metric("Facilities", len(facilities))
@@ -44,18 +55,22 @@ tabs = st.tabs(["India first | Global", "Resource metrics", "Companies & partner
 with tabs[0]:
     st.subheader("AI data-centre and infrastructure facility tracker")
     if not facilities.empty:
-        scope = st.radio("Geographic view", ["India first", "Global view"], horizontal=True,
-                         help="India first is the default. Global view includes every country in the dataset.")
-        view = facilities[facilities["country"].astype(str).str.casefold() == "india"].copy() if scope == "India first" else facilities.copy()
+        scope = st.radio(
+            "Geographic view",
+            ["India first", "Global view"],
+            horizontal=True,
+            help="India first is the default. Global view includes every country in the dataset.",
+        )
+        view = facilities[facilities["country"].str.casefold() == "india"].copy() if scope == "India first" else facilities.copy()
         if not view.empty:
-            countries = sorted(view["country"].astype(str).unique().tolist())
+            countries = sorted(view["country"].unique().tolist())
             priority = ["India", "United States"]
             countries = [x for x in priority if x in countries] + [x for x in countries if x not in priority]
             selected = st.multiselect("Filter countries", countries, default=countries)
             if selected:
                 view = view[view["country"].isin(selected)]
             if "status_as_reported" in view.columns:
-                statuses = sorted(view["status_as_reported"].astype(str).unique().tolist())
+                statuses = sorted(view["status_as_reported"].unique().tolist())
                 chosen = st.multiselect("Filter project status", statuses, default=statuses)
                 if chosen:
                     view = view[view["status_as_reported"].isin(chosen)]
@@ -69,9 +84,9 @@ with tabs[0]:
 with tabs[1]:
     st.subheader("Electricity, water, land and performance metrics")
     if not metrics.empty:
-        statuses = sorted(metrics["evidence_status"].astype(str).unique().tolist())
+        statuses = sorted(metrics["evidence_status"].unique().tolist()) if "evidence_status" in metrics.columns else []
         chosen = st.multiselect("Evidence status", statuses, default=statuses)
-        view = metrics[metrics["evidence_status"].isin(chosen)] if chosen else metrics
+        view = metrics[metrics["evidence_status"].isin(chosen)] if chosen and "evidence_status" in metrics.columns else metrics
         st.dataframe(view, width="stretch", hide_index=True)
     else:
         st.info("No resource metrics available.")
