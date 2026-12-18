@@ -5,55 +5,98 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "real-world-ai-infrastructure" / "datasets"
 SOURCE_DATA = ROOT / "real-world-ai-infrastructure" / "sources"
-st.set_page_config(page_title="Behind the Intelligence", page_icon="âš¡", layout="wide")
+
+st.set_page_config(page_title="Behind the Intelligence", page_icon="⚡", layout="wide")
+
+def read_csv(folder, filename):
+    path = folder / filename
+    if not path.exists():
+        st.warning(f"Missing data file: {path.relative_to(ROOT)}")
+        return pd.DataFrame()
+    try:
+        return pd.read_csv(path, encoding="utf-8-sig").fillna("")
+    except Exception as exc:
+        st.error(f"Unable to read {filename}: {exc}")
+        return pd.DataFrame()
+
+companies = read_csv(DATA, "companies.csv")
+facilities = read_csv(DATA, "facilities.csv")
+metrics = read_csv(DATA, "resource_metrics.csv")
+partners = read_csv(DATA, "partners.csv")
+models = read_csv(DATA, "ai_models_and_sectors.csv")
+sources = read_csv(SOURCE_DATA, "sources.csv")
+
 st.title("BEHIND THE INTELLIGENCE")
-st.caption("The physical infrastructure of artificial intelligence | Public-source research tracker")
+st.caption("The physical infrastructure of artificial intelligence | India-first, global public-source research tracker")
 
-def load_csv(name):
-    path = DATA / name
-    return pd.read_csv(path).fillna("") if path.exists() else pd.DataFrame()
-
-companies = load_csv("companies.csv")
-facilities = load_csv("facilities.csv")
-metrics = load_csv("resource_metrics.csv")
-sources = pd.read_csv(SOURCE_DATA / "sources.csv").fillna("")
-partners = load_csv("partners.csv")
-models = load_csv("ai_models_and_sectors.csv")
-
-a,b,c,d = st.columns(4)
+india_count = int((facilities["country"] == "India").sum()) if not facilities.empty and "country" in facilities else 0
+a, b, c, d, e = st.columns(5)
 a.metric("Companies", len(companies))
 b.metric("Facilities", len(facilities))
-c.metric("Metric records", len(metrics))
-d.metric("Sources", len(sources))
-st.warning("Research snapshot, not live telemetry. Blank values mean undisclosed or not verified â€” never zero.")
+c.metric("India facilities", india_count)
+d.metric("Metric records", len(metrics))
+e.metric("Sources", len(sources))
 
-tabs = st.tabs(["Facilities","Resource metrics","Companies & partners","AI services & sectors","Sources","EEE systems"])
+st.warning("Research snapshot, not live telemetry. Blank values mean undisclosed or not verified — never zero. Announced, under-construction and operational capacity are kept separate.")
+
+tabs = st.tabs(["India first | Global", "Resource metrics", "Companies & partners", "AI services & sectors", "Sources", "EEE systems"])
+
 with tabs[0]:
-    st.subheader("Facility tracker")
+    st.subheader("AI data-centre and infrastructure facility tracker")
     if not facilities.empty:
-        countries = sorted([v for v in facilities.country.unique() if v])
-        selected = st.multiselect("Country", countries, default=countries)
-        st.dataframe(facilities[facilities.country.isin(selected)] if selected else facilities, width="stretch", hide_index=True)
+        scope = st.radio("Geographic view", ["India first", "Global view"], horizontal=True,
+                         help="India first is the default. Global view includes every country in the dataset.")
+        view = facilities[facilities["country"].astype(str).str.casefold() == "india"].copy() if scope == "India first" else facilities.copy()
+        if not view.empty:
+            countries = sorted(view["country"].astype(str).unique().tolist())
+            priority = ["India", "United States"]
+            countries = [x for x in priority if x in countries] + [x for x in countries if x not in priority]
+            selected = st.multiselect("Filter countries", countries, default=countries)
+            if selected:
+                view = view[view["country"].isin(selected)]
+            if "status_as_reported" in view.columns:
+                statuses = sorted(view["status_as_reported"].astype(str).unique().tolist())
+                chosen = st.multiselect("Filter project status", statuses, default=statuses)
+                if chosen:
+                    view = view[view["status_as_reported"].isin(chosen)]
+            st.caption(f"Showing {len(view)} facility records. Values are populated only where cited sources support them.")
+            st.dataframe(view, width="stretch", hide_index=True)
+        else:
+            st.info("No India facility records loaded. Check the facility dataset.")
+    else:
+        st.info("No facility records available.")
+
 with tabs[1]:
-    st.subheader("Resource metrics")
+    st.subheader("Electricity, water, land and performance metrics")
     if not metrics.empty:
-        statuses = sorted(metrics.evidence_status.unique())
+        statuses = sorted(metrics["evidence_status"].astype(str).unique().tolist())
         chosen = st.multiselect("Evidence status", statuses, default=statuses)
-        st.dataframe(metrics[metrics.evidence_status.isin(chosen)], width="stretch", hide_index=True)
+        view = metrics[metrics["evidence_status"].isin(chosen)] if chosen else metrics
+        st.dataframe(view, width="stretch", hide_index=True)
+    else:
+        st.info("No resource metrics available.")
+
 with tabs[2]:
     st.subheader("Company roles")
     st.dataframe(companies, width="stretch", hide_index=True)
     st.subheader("Facility partner relationships")
     st.dataframe(partners, width="stretch", hide_index=True)
-with tabs[3]:
-    st.subheader("AI services and sectors")
-    st.dataframe(models, width="stretch", hide_index=True)
-with tabs[4]:
-    st.subheader("Source register")
-    st.dataframe(sources, width="stretch", hide_index=True)
-with tabs[5]:
-    st.subheader("Electrical engineering coverage")
-    st.markdown("**Grid â†’ substation â†’ transformer â†’ MV switchgear â†’ LV distribution â†’ UPS/battery â†’ PDU â†’ rack/server**")
-    st.markdown("Protection, grounding, power quality, generator systems, ATS/STS, metering, commissioning, preventive maintenance, reliability, energy efficiency and ESP32/IoT digital twin.")
-    st.info("See electrical-engineering/EEE_INFRASTRUCTURE.md for the full engineering framework.")
 
+with tabs[3]:
+    st.subheader("AI services and application sectors")
+    st.dataframe(models, width="stretch", hide_index=True)
+    st.caption("A model or service is not assigned to a particular data centre unless a source explicitly establishes that relationship.")
+
+with tabs[4]:
+    st.subheader("Research source register")
+    st.caption("Primary company and government disclosures are preferred. Publication date, URL, scope and limitations are retained.")
+    st.dataframe(sources, width="stretch", hide_index=True)
+
+with tabs[5]:
+    st.subheader("Electrical engineering infrastructure")
+    st.markdown("**Grid → utility substation → power transformer → MV switchgear → LV distribution → UPS and batteries → PDU / busway → rack and server**")
+    st.markdown("Coverage: grid interconnection, generation and renewable integration, transformers, switchgear, protection, UPS, batteries, DG sets, ATS/STS, power quality, metering, grounding, testing, commissioning, maintenance and reliability.")
+    st.info("See electrical-engineering/EEE_INFRASTRUCTURE.md for the detailed engineering framework and safe ESP32 / IoT digital-twin demonstrator.")
+
+st.divider()
+st.caption("Behind the Intelligence | Public-source research project | Copyright © 2026 Gagan Kirthi P N. All Rights Reserved.")

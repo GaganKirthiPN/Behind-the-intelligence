@@ -9,3 +9,18 @@ met_007,company:openai,inference_median_electricity,0.33,Wh/query,2026-07-01,202
 met_008,company:openai,inference_median_onsite_water,0.002,ml/query,2026-07-01,2026-07-31,sampled ChatGPT/Codex inference requests,ESTIMATED,src_openai_inference_2026,Direct onsite water estimate.
 met_009,company:openai,inference_median_indirect_water,0.91,ml/query,2026-07-01,2026-07-31,US grid power-generation water estimate,ESTIMATED,src_openai_inference_2026,Indirect water associated with electricity generation.
 met_010,company:openai,inference_median_emissions,0.15,gCO2e/query,2026-07-01,2026-07-31,US sampled inference requests,ESTIMATED,src_openai_inference_2026,"Operational per-query estimate, not lifecycle emissions."
+met_in_001,fac_google_vizag_ai_hub,announced_ai_hub_investment,15,USD billion,2025-10-14,2030-12-31,five-year Google AI hub programme investment,CONFIRMED,src_google_vizag_2026,"Programme-wide investment, not a single facility construction cost or power metric."
+met_in_002,fac_google_vizag_ai_hub,compute_capacity_description,gigawatt-scale,text,,,AI hub / campus programme,PROJECTED,src_google_vizag_2026,Qualitative scale statement; no exact MW figure or IT-versus-facility boundary published.
+met_in_003,fac_stt_siruseri,designed_capacity,45,MW,,,Siruseri campus design capacity,CONFIRMED,src_stt_siruseri_2026,Designed capacity; not all operational.
+met_in_004,fac_stt_siruseri,first_phase_operational_capacity,7.2,MW,2026-02-19,,first phase at Siruseri,CONFIRMED,src_stt_siruseri_2026,Operator-reported first phase operational capacity.
+met_in_005,fac_stt_ambattur,operational_capacity,40,MW,2026-02-19,,Ambattur campus,CONFIRMED,src_stt_siruseri_2026,Operator-reported operational campus capacity.
+met_in_006,fac_equinix_cn1,land_area,6,acres,,,CN1 site; nearly six acres,CONFIRMED,src_equinix_cn1_2025,Approximate figure; source says nearly six acres.
+met_in_007,fac_equinix_cn1,initial_cabinet_capacity,800,cabinets,,,CN1 initial capacity,CONFIRMED,src_equinix_cn1_2025,Cabinet capacity is not MW IT load.
+met_in_008,fac_equinix_cn1,ultimate_cabinet_capacity,4250,cabinets,,,CN1 eventual capacity,PROJECTED,src_equinix_cn1_2025,Future cabinet capacity; not operational count.
+met_in_009,fac_equinix_mb3,initial_cabinet_capacity,1370+,cabinets,2026-04-08,,MB3 initial capacity,CONFIRMED,src_equinix_mb3_2026,Source says more than 1370; represented as lower-bound value.
+met_in_010,fac_equinix_mb3,ultimate_cabinet_capacity,5475,cabinets,,,MB3 fully built capacity,PROJECTED,src_equinix_mb3_2026,Designed buildout capacity; not current installed count.
+met_in_011,fac_stt_noi2,critical_it_load_capacity,22,MW,2026-11-03,,NOI2 facility critical IT load,CONFIRMED,src_stt_noida_2026,"Operator-reported IT load, not utility/facility input power."
+met_in_012,fac_colt_mumbai3,planned_capacity_at_completion,64,MW,,,Mumbai 3 planned capacity,PROJECTED,src_colt_mumbai3_2026,Planned at completion; not operational capacity.
+met_in_013,fac_hypervault_hyderabad,campus_capacity_ceiling,up to 1,GW,,,Hyderabad campus; up to 1 GW announced,PROJECTED,src_hypervault_2026,Source does not state whether this is IT load or total facility power.
+met_in_014,fac_hypervault_hyderabad,land_area,264,acres,,,Hyderabad campus land secured,CONFIRMED,src_hypervault_2026,Land secured as announced; campus is phased development.
+met_in_015,fac_sify_noida,campus_it_power,130+,MW,,,Sify Noida AI-ready campus,CONFIRMED,src_sify_sustainability_2026,Company-reported IT power; not allocated to individual towers.

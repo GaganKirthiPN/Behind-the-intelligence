@@ -2,3 +2,9 @@ partner_record_id,facility_id,organisation,role,evidence_status,source_id
 par_001,fac_meta_hyperion,Meta Platforms,construction_manager; property_manager; minority JV owner,CONFIRMED,src_meta_hyperion_2025
 par_002,fac_meta_hyperion,Funds managed by Blue Owl Capital,majority JV owner; financier/developer,CONFIRMED,src_meta_hyperion_2025
 par_003,fac_openai_abilene,OpenAI / Stargate partners,programme sponsor / ecosystem partners; site-specific roles require more evidence,CONFIRMED,src_openai_stargate_2026
+par_in_001,fac_google_vizag_ai_hub,Google,AI hub sponsor and infrastructure ecosystem participant,CONFIRMED,src_google_vizag_2026
+par_in_002,fac_google_vizag_ai_hub,AdaniConneX,Data-centre development partner,CONFIRMED,src_google_vizag_2026
+par_in_003,fac_google_vizag_ai_hub,Nxtra by Airtel,Strategic ecosystem partner,CONFIRMED,src_google_vizag_2026
+par_in_004,fac_colt_mumbai3,Colt Data Centre Services,Developer / operator through joint venture,CONFIRMED,src_colt_mumbai3_2026
+par_in_005,fac_colt_mumbai3,RMZ,Joint-venture real-assets partner,CONFIRMED,src_colt_mumbai3_2026
+par_in_006,fac_hypervault_hyderabad,TCS / HyperVault,Campus developer and platform sponsor,CONFIRMED,src_hypervault_2026
